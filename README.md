@@ -54,7 +54,6 @@ Run the steps in this order, in this folder:
 
 - We had to load the TT1 molecules individually in tleap to get the simulation going. This is why there is one mol2 file and one prepc file per molecule.
 - `tleap.in` loads a parameter file named `all.frcmod`, which is not included in this repository yet.
-- The script used to convert the AMBER files to GROMACS format is not included in this repository yet.
 
 ## Software
 
