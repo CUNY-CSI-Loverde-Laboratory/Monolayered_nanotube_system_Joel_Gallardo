@@ -1,0 +1,17 @@
+- TT1.mol2 file provided should contain the charge values that come from the ones determined using vcharge. 
+
+- mol2outer.tlc takes TT1 and generates the initial configuration of the monolayered system without water. It requires TT1.mol2 to run.
+
+- itereative.prepc is desined to create the necassary prepc necassary for the parameterization proecedure. it depends on mol2 files created by the tcl script. 
+We had to load the tt1 molecules individually to get the simuation going.  
+
+- python.py can help generate the tleap.in file. I would suggest inspecting this file once it is produced and your final output file may need to be altered.
+
+- tleap.in provided is the one used for this system. It was most likely altered after being genertated by python.py.
+
+you can run it with this in the command line:  tleap -f tleap.in
+
+- TT1_all.prmtop and TT1_all.inpcrd file are the files produced after completeing the parameterization procedure for the monolayered nanotube system and is the 
+inital monolayerd system starting configuration solvated in water(this happens after running, tleap.in).these can be used to run simulation in amber
+
+- Converting to gromacs formating you have to use the convert.py file. you can run the simulation in amber using the previous files but parallelization is better in gromacs. 
