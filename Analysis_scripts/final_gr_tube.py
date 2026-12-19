@@ -5,7 +5,7 @@ import numpy as np
 def read_rdf(filename, skiprows):
     """Read RDF file with proper type conversion and error handling"""
     try:
-        df = pd.read_csv(filename, sep=r'\s+', skiprows=skiprows, header=None,
+        df = pd.read_csv(filename, sep=r'\s+', skiprows=skiprows, header=None, 
                         names=['Distance (Ang)', 'Value'], engine='python')
         # Convert columns to numeric, coercing errors to NaN
         df = df.apply(pd.to_numeric, errors='coerce')
@@ -68,17 +68,17 @@ plt.figure(figsize=(12, 7), dpi=100)
 plt.grid(alpha=0.3, linestyle='--', linewidth=0.5)
 
 # Plot normalized data
-plt.plot(df_norm['Distance (Ang)'], df_norm['Value'],
+plt.plot(df_norm['Distance (Ang)'], df_norm['Value'], 
          label="run3", color='red', linewidth=3, alpha=0.8)
-plt.plot(df2_norm['Distance (Ang)'], df2_norm['Value'],
+plt.plot(df2_norm['Distance (Ang)'], df2_norm['Value'], 
          label="run2", color='blue', linewidth=3, alpha=0.8)
-plt.plot(df3_norm['Distance (Ang)'], df3_norm['Value'],
-         label="run1", color='orange', linewidth=3, alpha=0.8)
+plt.plot(df3_norm['Distance (Ang)'], df3_norm['Value'], 
+         label="run1", color='orange', linewidth=3, alpha=0.8)         
 
 # Set axis limits
 x_max = max(df_norm['Distance (Ang)'].max(), df2_norm['Distance (Ang)'].max(), df3_norm['Distance (Ang)'].max())
-plt.xlim(0, min(x_max + 0.1*x_max, 40)) # Limit to 40 Å max
-plt.ylim(0, 1.2) # Since normalized, max is 1.0
+plt.xlim(0, min(x_max + 0.1*x_max, 40))  # Limit to 40 Å max
+plt.ylim(0, 1.2)  # Since normalized, max is 1.0
 
 # Labels and title
 plt.xlabel(r"Distance ($\AA$)", fontsize=22, fontweight='bold')
@@ -97,15 +97,15 @@ try:
     peak1_idx = df['Value'].idxmax()
     peak1_dist = df.loc[peak1_idx, 'Distance (Ang)']
     plt.axvline(x=peak1_dist, color='red', linestyle=':', linewidth=1.5, alpha=0.5)
-
+    
     peak2_idx = df2['Value'].idxmax()
     peak2_dist = df2.loc[peak2_idx, 'Distance (Ang)']
     plt.axvline(x=peak2_dist, color='blue', linestyle=':', linewidth=1.5, alpha=0.5)
-
+    
     peak3_idx = df3['Value'].idxmax()
     peak3_dist = df3.loc[peak3_idx, 'Distance (Ang)']
     plt.axvline(x=peak3_dist, color='orange', linestyle=':', linewidth=1.5, alpha=0.5)
-
+    
     # Add peak position text
     plt.text(peak1_dist, 1.1, f'Peak: {peak1_dist:.2f} Å', color='red', ha='center', fontsize=22)
     plt.text(peak2_dist, 1.05, f'Peak: {peak2_dist:.2f} Å', color='blue', ha='center', fontsize=22)

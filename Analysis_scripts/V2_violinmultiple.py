@@ -27,7 +27,7 @@ def parse_xvg(file_path):
                 continue
             # Only keep rows with at least two columns (Time, Value)
             if len(nums) >= 2:
-                data.append([nums[0], nums[1]]) # first = time, second = value
+                data.append([nums[0], nums[1]])  # first = time, second = value
     return pd.DataFrame(data, columns=['Time', 'Value'])
 
 # ---------------------------------------------------------
@@ -35,16 +35,16 @@ def parse_xvg(file_path):
 # ---------------------------------------------------------
 file_groups = {
     "run1": {
-        "First 10ns": ["/location/of/your file/first_test0-si.dat"],
-        "Last 10ns": ["/location/of/your file/test0-si.dat"]
+        "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
+        "Last 10ns":  ["/location/of/your file/test0-si.dat"]
     },
     "run2": {
-        "First 10ns": ["/location/of/your file/first_test0-si.dat"],
-        "Last 10ns": ["/location/of/your file/test0-si.dat"]
+        "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
+        "Last 10ns":  ["/location/of/your file/test0-si.dat"]
     },
     "run3": {
-        "First 10ns": ["/location/of/your file/first_test0-si.dat"],
-        "Last 10ns": ["/location/of/your file/test0-si.dat"]
+        "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
+        "Last 10ns":  ["/location/of/your file/test0-si.dat"]
     }
 }
 
