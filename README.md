@@ -36,13 +36,19 @@ Run the steps in this order, in this folder:
    bash iterativeprepc.sh
    ```
 
-3. Generate the tleap input (optional, since the `tleap.in` used for this system is provided):
+3. Create a `.frcmod` file for just a single TT1.mol2 file:
+
+   ```
+   parmchk2 -i outermol_000.prepc -f prepc -o all.frcmod -a Y
+   ```
+
+5. Generate the tleap input (optional, since the `tleap.in` used for this system is provided):
 
    ```
    python make_tleap_input.py
    ```
 
-4. Run tleap to parameterize and solvate the system:
+6. Run tleap to parameterize and solvate the system:
 
    ```
    tleap -f tleap.in
@@ -50,7 +56,7 @@ Run the steps in this order, in this folder:
 
    This produces `TT_all.prmtop` and `TT_all.inpcrd`.
 
-5. Convert the AMBER files to GROMACS format. The simulation can be run in AMBER with the files above, but parallelization is better in GROMACS.
+7. Convert the AMBER files to GROMACS format. The simulation can be run in AMBER with the files above, but parallelization is better in GROMACS.
 
 ## Notes
 
