@@ -35,16 +35,16 @@ def parse_xvg(file_path):
 # ---------------------------------------------------------
 file_groups = {
     "run1": {
-        "First 10ns": ["/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/npt2/si_gr/first_test0-si.dat"], 
-        "Last 10ns":  ["/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/npt2/npt3_another_250/SI/test0-si.dat"]
+        "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
+        "Last 10ns":  ["/location/of/your file/test0-si.dat"]
     },
     "run2": {
-        "First 10ns": ["/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/replica_npt2/si_gr/first_test0-si.dat"],  
-        "Last 10ns":  ["/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/replica_npt2/npt3/SI/test0-si.dat"]
+        "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
+        "Last 10ns":  ["/location/of/your file/test0-si.dat"]
     },
     "run3": {
-        "First 10ns": ["/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/replica2_npt2/si_gr/first_test0-si.dat"],
-        "Last 10ns":  ["/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/replica2_npt2/npt3/SI/test0-si.dat"]   
+        "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
+        "Last 10ns":  ["/location/of/your file/test0-si.dat"]
     },
     "III": {
         "First 10ns": ["sys3_run1_first.xvg"],
