@@ -2,6 +2,11 @@ This directory contains python scripts to analyze the monolayered system. The an
 
 1) Stacking index calculation and plotting:
 
+- init_1000_frames.py  initial 10ns analysis
+- final_1000_frames.py final 10ns analysis
+
 2) g(r) calcuations and plotting:
+
+- 
 
 3) Cylindrical density calculation and plotting:
