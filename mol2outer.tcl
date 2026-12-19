@@ -34,7 +34,7 @@ for {set j 1} {$j <= $nmol} {incr j} {
 }
 mol delete 0
 
-### Making nlayer
+###  Making nlayer
 for {set j 1} {$j <= $nmol} {incr j} {
         mol new outerlayer_1-mol_$j.mol2
         set all2 [atomselect top all]
