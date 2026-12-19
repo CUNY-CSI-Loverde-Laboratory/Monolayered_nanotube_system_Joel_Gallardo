@@ -2,6 +2,7 @@ This directory contains python scripts to analyze the monolayered system. The an
 
 !!!!! The anlaysis was done on trajectories with water excluded!!!!
 !!!!! some of these scripts include specific atoms unique to this system. for another system you will have to alter it !!!!
+
 1) Stacking index calculation and plotting:
 
 - init_1000_frames.py  (initial 10ns analysis)
