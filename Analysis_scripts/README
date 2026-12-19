@@ -1,12 +1,20 @@
 This directory contains python scripts to analyze the monolayered system. The anlaysis includes:
 
+!!!!! The anlaysis was done on trajectories with water excluded!!!!
+!!!!! some of these scripts include specific atoms unique to this system. for another system you will have to alter it !!!!
 1) Stacking index calculation and plotting:
 
-- init_1000_frames.py  initial 10ns analysis
-- final_1000_frames.py final 10ns analysis
+- init_1000_frames.py  (initial 10ns analysis)
+- final_1000_frames.py (final 10ns analysis)
 
 2) g(r) calcuations and plotting:
 
-- 
+- final_gr_radial_cpptraj.in  (initial 10ns analysis)
+- initial_gr_radial_cpptraj.in (final 10ns analysis)
 
 3) Cylindrical density calculation and plotting:
+
+- reference.pdb is needed to run center.py. It is a pdb of the initial configuration of the monolayered system.
+- center.py takes the .nc trajectory without water and re-centers the nanotube closer to the center. V2_violinmultiple.py needs this trajectory to run. 
+- V2_violinmultiple.py calculates cylindrical density and plots it when it is done.
+
