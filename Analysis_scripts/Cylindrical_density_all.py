@@ -5,10 +5,10 @@
 # Groups are defined POSITIVELY (explicit atom names) rather than by exclusion,
 # so each selection is auditable and the four are guaranteed not to overlap.
 # Reconstructed from the four original exclude-lists:
-#     CPT     50 heavy + 30 H  =  80 atoms
-#     linker  66 heavy + 61 H  = 127 atoms   (includes ester O23, O61)
-#     PEG     30 heavy + 42 H  =  72 atoms
-#     whole  146 heavy + 133 H = 279 atoms
+# CPT 50 heavy + 30 H = 80 atoms
+# linker 66 heavy + 61 H = 127 atoms (includes ester O23, O61)
+# PEG 30 heavy + 42 H = 72 atoms
+# whole 146 heavy + 133 H = 279 atoms
 import numpy as np
 import MDAnalysis as mda
 import pandas as pd
@@ -18,20 +18,21 @@ import matplotlib.pyplot as plt
 topology = "../npt2_nowat.prmtop"
 trajectory = "centered_trajectory.nc"
 
-nanotube_center = [67.54, 67.95, 0]   # [x, y, z] - nanotube axis position in the XY plane
-nanotube_axis = 2               # 2 for z-axis
+# The center below is specific to this system and trajectory; change it for your own.
+nanotube_center = [67.54, 67.95, 0] # [x, y, z] - nanotube axis position in the XY plane
+nanotube_axis = 2 # 2 for z-axis
 
-max_radius = 100    # Å - outer edge of the profile
-nr_bins = 100       # number of radial bins  (1 Å wide here)
-mass_or_number = "mass"   # "mass" -> amu/Å^3, "number" -> atoms/Å^3
+max_radius = 100 # Å - outer edge of the profile
+nr_bins = 100 # number of radial bins (1 Å wide here)
+mass_or_number = "mass" # "mass" -> amu/Å^3, "number" -> atoms/Å^3
 
 # z-slab to analyze. Set BOTH to None to use the whole box height each frame.
 # A fixed slab silently drops anything outside it - check your z range first.
-z_min = None        # Å
-z_max = None        # Å
+z_min = None # Å
+z_max = None # Å
 
-plot_in_nm = True           # x-axis in nm (matches the KDE figure); False -> Å
-density_in_g_per_cm3 = False  # True converts amu/Å^3 -> g/cm^3 (x 1.66054)
+plot_in_nm = True # x-axis in nm (matches the KDE figure); False -> Å
+density_in_g_per_cm3 = False # True converts amu/Å^3 -> g/cm^3 (x 1.66054)
 
 output_csv = "cylindrical_density_all.csv"
 output_png = "cylindrical_density_all.png"
@@ -88,10 +89,10 @@ groups = {
 }
 
 plot_style = {
-    "CPT":            {"color": "blue",   "label": "Camptothecin portion"},
-    "Linker":         {"color": "orange", "label": "Linker portion"},
-    "PEG":            {"color": "green",  "label": "PEG/OEG portion"},
-    "Whole molecule": {"color": "red",    "label": "Whole molecule"},
+    "CPT": {"color": "blue", "label": "Camptothecin portion"},
+    "Linker": {"color": "orange", "label": "Linker portion"},
+    "PEG": {"color": "green", "label": "PEG/OEG portion"},
+    "Whole molecule": {"color": "red", "label": "Whole molecule"},
 }
 
 ################################################################
@@ -202,12 +203,12 @@ plt.tight_layout()
 plt.savefig(output_png, dpi=300)
 plt.show()
 
-# Where each component peaks - the number Joel is asking about
+# Where each component peaks
 print("\nPeak position of each profile:")
 for g in ("CPT", "Linker", "PEG", "Whole molecule"):
     pk = x[np.argmax(avg[g])]
     mean_r = np.average(x, weights=avg[g])
-    print(f"  {g:16s} peak at {pk:6.2f}  density-weighted mean {mean_r:6.2f} "
+    print(f" {g:16s} peak at {pk:6.2f} density-weighted mean {mean_r:6.2f} "
           f"{'nm' if plot_in_nm else 'A'}")
 
 print(f"\nAnalysis complete: {frames} frames processed")
