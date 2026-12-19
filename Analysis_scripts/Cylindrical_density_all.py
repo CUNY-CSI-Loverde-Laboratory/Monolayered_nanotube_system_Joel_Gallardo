@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 topology = "../npt2_nowat.prmtop"
 trajectory = "centered_trajectory.nc"
 
+# The center below is specific to this system and trajectory; change it for your own.
 nanotube_center = [67.54, 67.95, 0]   # [x, y, z] - nanotube axis position in the XY plane
 nanotube_axis = 2               # 2 for z-axis
 
@@ -202,7 +203,7 @@ plt.tight_layout()
 plt.savefig(output_png, dpi=300)
 plt.show()
 
-# Where each component peaks - the number Joel is asking about
+# Where each component peaks
 print("\nPeak position of each profile:")
 for g in ("CPT", "Linker", "PEG", "Whole molecule"):
     pk = x[np.argmax(avg[g])]

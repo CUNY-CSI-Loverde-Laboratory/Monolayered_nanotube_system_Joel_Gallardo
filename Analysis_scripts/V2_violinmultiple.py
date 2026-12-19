@@ -45,10 +45,6 @@ file_groups = {
     "run3": {
         "First 10ns": ["/location/of/your file/first_test0-si.dat"], 
         "Last 10ns":  ["/location/of/your file/test0-si.dat"]
-    },
-    "III": {
-        "First 10ns": ["sys3_run1_first.xvg"],
-        "Last 10ns":  ["sys3_run1_last.xvg"]
     }
 }
 

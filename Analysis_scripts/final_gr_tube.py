@@ -16,11 +16,14 @@ def read_rdf(filename, skiprows):
         print(f"Error reading {filename}: {e}")
         return None
 
-# Read data
+# Read data: the g(r) file written by final_gr_radial_cpptraj.in for each of the three runs.
+# Change these paths to your own files. In the original analysis, df was read from
+# the npt2 directory (plotted as run3), df2 from replica_npt2 (run2) and df3 from
+# replica2_npt2 (run1).
 
-df = read_rdf('/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/npt2/npt3_another_250/SI/cpt_npt2.dat', skiprows=1)
-df2 = read_rdf('/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/replica_npt2/npt3/SI/cpt_npt2.dat', skiprows=1)
-df3= read_rdf('/media/joey/nvme2/data/monolayerd_nanotube_final/gromacs/nvt/npt/replica2_npt2/npt3/SI/cpt_npt2.dat', skiprows=1)
+df = read_rdf('/location/of/your/run3/final_cpt_npt2.dat', skiprows=1)
+df2 = read_rdf('/location/of/your/run2/final_cpt_npt2.dat', skiprows=1)
+df3= read_rdf('/location/of/your/run1/final_cpt_npt2.dat', skiprows=1)
 
 # Check if data was loaded properly
 if df is None or df2 is None or df3 is None:
@@ -46,7 +49,7 @@ print(f"Distance range: {df3['Distance (Ang)'].min():.2f} - {df3['Distance (Ang)
 print(f"g(r) range: {df3['Value'].min():.4f} - {df3['Value'].max():.4f}")
 print(f"Maximum g(r): {df3['Value'].max():.4f}")
 
-# Normalize both datasets to peak at 1.0
+# Normalize all datasets to peak at 1.0
 df_norm = df.copy()
 df2_norm = df2.copy()
 df3_norm = df3.copy()
@@ -58,7 +61,7 @@ df3_norm['Value'] = df3['Value'] / df3['Value'].max()
 print("\nNormalized data:")
 print(f"df normalized max: {df_norm['Value'].max():.4f}")
 print(f"df2 normalized max: {df2_norm['Value'].max():.4f}")
-print(f"df3 normalized max: {df2_norm['Value'].max():.4f}")
+print(f"df3 normalized max: {df3_norm['Value'].max():.4f}")
 
 # Create figure
 plt.figure(figsize=(12, 7), dpi=100)
@@ -80,13 +83,9 @@ plt.ylim(0, 1.2)  # Since normalized, max is 1.0
 # Labels and title
 plt.xlabel(r"Distance ($\AA$)", fontsize=22, fontweight='bold')
 plt.ylabel("Normalized g(r)", fontsize=22, fontweight='bold')
-#plt.title('g(r) 12 molecule simulation(final 1000 frames of production step)', pad=20, fontsize=16, fontweight='bold')
 
 # Legend
 plt.legend(framealpha=0.9, edgecolor='black', fontsize=22, loc='best')
-
-# Add horizontal line at y=1 for reference
-#plt.axhline(y=1.0, color='gray', linestyle=':', linewidth=1, alpha=0.5, label='Peak reference')
 
 # Remove the duplicate from legend
 handles, labels = plt.gca().get_legend_handles_labels()
@@ -111,11 +110,11 @@ try:
     plt.text(peak1_dist, 1.1, f'Peak: {peak1_dist:.2f} Å', color='red', ha='center', fontsize=22)
     plt.text(peak2_dist, 1.05, f'Peak: {peak2_dist:.2f} Å', color='blue', ha='center', fontsize=22)
     plt.text(peak3_dist, 1.15, f'Peak: {peak3_dist:.2f} Å', color='orange', ha='center', fontsize=22)
-except:
+except Exception:
     pass
 
 plt.tight_layout()
-plt.savefig('final_frames_comparison_gr.png', dpi=300, bbox_inches='tight', facecolor='white')
+plt.savefig('gr_final_tube_normalized.png', dpi=300, bbox_inches='tight', facecolor='white')
 plt.show()
 
-print("\nPlot saved as 'rdf_comparison_normalized.png'")
+print("\nPlot saved as 'gr_final_tube_normalized.png'")

@@ -5,11 +5,13 @@ def generate_tleap_input():
     script_dir = os.path.dirname(os.path.realpath(__file__))
     os.chdir(script_dir)
 
-    # Get the list of .prepc and .mol2 files in the directory
-    prepc_files = sorted([f for f in os.listdir() if f.endswith('.prepc')])
-    mol2_files = sorted([f for f in os.listdir() if f.endswith('.mol2')])
+    # Get the list of per-molecule .prepc and .mol2 files in the directory.
+    # Only the outermol_NNN files written by mol2outer.tcl are used, so that
+    # TT1.mol2 and the intermediate outerlayer_* files are not loaded as well.
+    prepc_files = sorted([f for f in os.listdir() if f.startswith('outermol_') and f.endswith('.prepc')])
+    mol2_files = sorted([f for f in os.listdir() if f.startswith('outermol_') and f.endswith('.mol2')])
 
-    # Define the output file name
+    # Define the output file name (an existing tleap.in in this folder is overwritten)
     tleap_filename = "tleap.in"
 
     # Write to the tleap.in file
@@ -41,8 +43,9 @@ def generate_tleap_input():
         # Save library file
         tleap_file.write("saveOff joel all.lib\n\n")
 
-        # Solvate the system (with 10 Å buffer)
-        tleap_file.write("solvateBox joel TIP3PBOX {6 6 0}")
+        # Solvate the system. The three numbers are the water buffer (in Å) along
+        # x, y and z; these are the values in the tleap.in provided in this repository.
+        tleap_file.write("solvateBox joel TIP3PBOX {0.0 0.0 0.0}\n\n")
 
         # Save parameters
         tleap_file.write("saveAmberParm joel TT_all.prmtop TT_all.inpcrd\n\n")

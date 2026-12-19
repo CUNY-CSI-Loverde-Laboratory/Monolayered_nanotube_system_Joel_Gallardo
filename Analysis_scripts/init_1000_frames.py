@@ -1,29 +1,20 @@
 import MDAnalysis as md
-import matplotlib.pyplot as plt
 import numpy as np
-from MDAnalysis.analysis import distances
 import pandas as pd
-import scipy.stats
-import seaborn as sns
-import itertools
-import time
 from tqdm import tqdm
 
 u = md.Universe('../../npt2_nowat.prmtop','../500ns_nowat.nc')
 
-
-
 # Output file to save the calculated angles
 out = open("first_test0-si.dat", 'w')
-angle_out = open("angles_output.dat", 'w')
+angle_out = open("angles_output_first.dat", 'w')
 
-distance = []
 angle = []
 
 # Write headers to the angle output file
 angle_out.write("Frame\tDistance\tAngle (degrees)\n")
 
-for ts in tqdm(u.trajectory[0:1000]):    # [-100,-1] checks the  initial 100 frames
+for ts in tqdm(u.trajectory[0:1000]): # first 1000 frames
     C5  = u.select_atoms('name C5')
     O19 = u.select_atoms('name O19')
     vec1 = C5.positions - O19.positions
@@ -36,9 +27,6 @@ for ts in tqdm(u.trajectory[0:1000]):    # [-100,-1] checks the  initial 100 fra
         for x2, y2, z2 in vec1:
             vec1_mag = np.sqrt(x1**2 + y1**2 + z1**2)
             vec2_mag = np.sqrt(x2**2 + y2**2 + z2**2)
-            
-            
-           
             
             d11 = np.sqrt((x2 - x1)**2 + (y2 - y1)**2 + (z2 - z1)**2)
             dot = x1 * x2 + y1 * y2 + z1 * z2
@@ -76,7 +64,6 @@ for ts in tqdm(u.trajectory[0:1000]):    # [-100,-1] checks the  initial 100 fra
             dot_value = dot / (vec1_mag * vec2_mag)
             dot_value = np.clip(dot_value, -1.0, 1.0)  # Clamping the value within [-1, 1]
             
-            
             theta22 = float(np.arccos(dot / (vec1_mag * vec2_mag)) * 180 / np.pi)
             angle.append((int(ts.frame) + 1, d22, theta22))
             
@@ -99,15 +86,15 @@ def grade(x):
     if x.iloc[1] <= 3.5:
         if x.iloc[2] <= 30:
             s = 10
-        elif 30 < x[2] <= 85:
+        elif 30 < x.iloc[2] <= 85:
             s = 5
-        elif 85 < x[2] <= 90:
+        elif 85 < x.iloc[2] <= 90:
             s = 0
-        elif 90 < x[2] <= 95:
+        elif 90 < x.iloc[2] <= 95:
             s = 0
-        elif 95 < x[2] <= 150:
+        elif 95 < x.iloc[2] <= 150:
             s = 5
-        elif 150 < x[2] <= 180:
+        elif 150 < x.iloc[2] <= 180:
             s = 10
     return s
 
@@ -117,5 +104,3 @@ df = df.groupby(['f']).sum().reset_index()
 # Write summary data to file
 df.to_csv(out, index=True, sep=' ', columns=['si'])
 out.close()
-
-plt.show()
