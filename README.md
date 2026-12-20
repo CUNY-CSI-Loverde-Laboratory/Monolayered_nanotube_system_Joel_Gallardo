@@ -61,11 +61,10 @@ Run the steps in this order, in this folder:
 ## Notes
 
 - We had to load the TT1 molecules individually in tleap to get the simulation going. This is why there is one mol2 file and one prepc file per molecule.
-- `tleap.in` loads a parameter file named `all.frcmod`, which is not included in this repository yet.
 
 ## Software
 
 - VMD (to run `mol2outer.tcl`)
 - AmberTools (antechamber, tleap and cpptraj)
-- GROMACS 2025.1 (production simulations)
+- GROMACS (production simulations)
 - Python 3 with MDAnalysis, NumPy, pandas, Matplotlib, seaborn and tqdm (analysis scripts)
