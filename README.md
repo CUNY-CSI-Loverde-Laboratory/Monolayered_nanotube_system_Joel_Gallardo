@@ -58,6 +58,10 @@ Run the steps in this order, in this folder:
 
 7. Convert the AMBER files to GROMACS format. The simulation can be run in AMBER with the files above, but parallelization is better in GROMACS.
 
+   ```
+   python make_tleap_input.py
+   ```
+
 ## Notes
 
 - We had to load the TT1 molecules individually in tleap to get the simulation going. This is why there is one mol2 file and one prepc file per molecule.
