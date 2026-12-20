@@ -39,7 +39,7 @@ Run the steps in this order, in this folder:
 3. Create a `.frcmod` file for just a single TT1.mol2 file:
 
    ```
-   parmchk2 -i outermol_000.prepc -f prepc -o all.frcmod -a Y
+   parmchk2 -i outermol_000.prepc -f prepc -o all.frcmod 
    ```
 
 5. Generate the tleap input (optional, since the `tleap.in` used for this system is provided):
