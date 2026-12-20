@@ -59,7 +59,7 @@ Run the steps in this order, in this folder:
 7. Convert the AMBER files to GROMACS format. The simulation can be run in AMBER with the files above, but parallelization is better in GROMACS.
 
    ```
-   python make_tleap_input.py
+   python convert.py
    ```
 
 ## Notes
