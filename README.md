@@ -4,7 +4,7 @@ Scripts and input files used to build, parameterize and analyze the monolayered 
 
 This repository accompanies:
 
-> J. Gallardo, A. C. Onyema and S. M. Loverde, "Atomistic Molecular Dynamics Simulations of Supramolecular Drug Amphiphile Nanotubes", ChemRxiv. https://doi.org/10.26434/chemrxiv.15014054
+> J. Gallardo, A. C. Onyema and S. M. Loverde, "Atomistic Molecular Dynamics Simulations for the Design of Supramolecular Anticancer Nanotubes", ChemRxiv. https://doi.org/10.26434/chemrxiv.15014054/v1
 
 ## Contents
 
